@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ferretería Herramientas y Más · Suministro ferretero para empresas</title>
+<meta name="description" content="Suministro ferretero para empresas. Herramientas, consumibles y materiales para mantenimiento y operación. Arma tu lista y cotiza por WhatsApp o correo.">
+<meta name="theme-color" content="#15171b">
+<meta property="og:title" content="Ferretería Herramientas y Más">
+<meta property="og:description" content="Herramientas y soluciones para tu operación. Cotiza tu lista de materiales.">
+<!-- PENDIENTE: og:image 1200×630 con el logo y una foto de producto -->
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/barlowc-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/barlowc-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/barlowc-800.woff2) format("woff2")}
+
+:root{
+  --o:#ff7900;            /* naranja del logo */
+  --o-hi:#ff9a3d;
+  --o-txt:#a84b00;        /* naranja para texto pequeño sobre claro (AA) */
+  --ink:#15171b;          /* gris carbón del logo */
+  --ink-2:#1d2026;
+  --ink-3:#2a2e36;
+  --paper:#f4f2ee;
+  --mute:#585d66;
+  --mute-d:#a7abb3;
+  --line:#dedad3;
+  --line-d:#33373f;
+  --err:#c4320a;
+  --hdr:76px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-cine:cubic-bezier(.16,1,.3,1);
+  --r:18px;
+  --gut:clamp(16px,4vw,48px);
+  --max:1320px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 "Barlow",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--max),100% - 2*var(--gut));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--o);color:var(--ink);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+
+/* type */
+.disp{font-family:"Barlow Condensed","Barlow",sans-serif;font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.005em;margin:0}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--o-txt)}
+.kick::before{content:"";width:10px;height:10px;background:var(--o);transform:rotate(45deg);border-radius:2px;flex:none}
+.dark .kick,.hero .kick,.q .kick{color:var(--o-hi)}
+.h2{font-size:clamp(44px,7vw,104px)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:52ch;margin:18px 0 0}
+.dark .lede,.q .lede{color:var(--mute-d)}
+
+/* buttons */
+.btn{--bg:var(--o);--fg:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--bg);color:var(--fg);font-weight:700;font-size:16px;letter-spacing:.01em;white-space:nowrap;transition:transform .16s var(--ease-out),background-color .2s ease,box-shadow .2s ease;user-select:none}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:scale(.97)}
+.btn.ghost{--bg:transparent;--fg:currentColor;box-shadow:inset 0 0 0 2px currentColor}
+.btn.dark-btn{--bg:var(--ink);--fg:#fff}
+.btn.wa{--bg:#25d366;--fg:#0b2b17}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{--bg:var(--o-hi)}
+  .btn.ghost:hover{--bg:rgba(255,121,0,.12);box-shadow:inset 0 0 0 2px var(--o)}
+  .btn.dark-btn:hover{--bg:#000}
+  .btn.wa:hover{--bg:#3fe07c}
+  .btn .arr{transition:transform .2s var(--ease-out)}
+  .btn:hover .arr{transform:translateX(3px)}
+}
+
+/* ---------- header ---------- */
+.top{background:var(--ink);color:#d9dbe0;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+.top a{color:#fff;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.top .t2{display:none}
+@media (min-width:720px){.top .t2{display:inline}}
+header.hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .25s ease,box-shadow .25s ease}
+header.hd.scrolled{border-color:var(--line);box-shadow:0 10px 30px -22px rgba(21,23,27,.5)}
+.hd .wrap{height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;min-height:44px}
+.brand img{width:clamp(150px,17vw,210px);height:auto}
+.nav{display:none;gap:4px;align-items:center}
+.nav a{position:relative;padding:12px 14px;font-weight:600;font-size:15px;border-radius:10px}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease-out)}
+.nav a.on::after{transform:none}
+@media (hover:hover) and (pointer:fine){.nav a:hover::after{transform:none}}
+.hd-cta{display:none}
+.list-pill{position:relative}
+.list-pill .n{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;transform:scale(0);transition:transform .3s var(--ease-out)}
+.list-pill .n.on{transform:scale(1)}
+.list-pill .n.bump{animation:bump .4s var(--ease-out)}
+@keyframes bump{40%{transform:scale(1.3)}}
+.burger{width:48px;height:48px;border-radius:12px;border:0;background:var(--paper);display:grid;place-content:center}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease-out),opacity .2s}
+.burger span+span{margin-top:5px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.sheet{position:fixed;top:var(--hdr);left:0;right:0;z-index:55;background:#fff;border-bottom:1px solid var(--line);padding:8px var(--gut) 20px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:transform .25s var(--ease-out),opacity .2s ease,visibility 0s linear .25s;box-shadow:0 30px 40px -30px rgba(0,0,0,.4)}
+.sheet.open{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+.sheet a{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:20px;font-weight:700;border-bottom:1px solid var(--paper)}
+.sheet a svg{width:20px;height:20px;color:var(--o-txt)}
+.sheet .btn{width:100%;margin-top:16px;border-bottom:0}
+@media (min-width:1000px){
+  .nav,.hd-cta{display:flex}
+  .burger,.sheet{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:clip;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 70% at 85% 45%,rgba(255,121,0,.22),transparent 65%),
+  radial-gradient(40% 50% at 10% 100%,rgba(255,121,0,.08),transparent 70%)}
+.hero .wrap{display:grid;gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(40px,7vw,104px) clamp(52px,8vw,110px)}
+.hero .wrap>*{min-width:0}
+@media (min-width:900px){.hero .wrap{grid-template-columns:1.08fr .92fr}}
+.hero h1{font-size:clamp(52px,8.6vw,132px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease-cine)}
+.hero h1 .o{color:var(--o)}
+.ready .hero h1 .ln>span{transform:none}
+.ready .hero h1 .ln:nth-child(2)>span{transition-delay:.08s}
+.ready .hero h1 .ln:nth-child(3)>span{transition-delay:.16s}
+.hero .lede{color:#c9ccd2;opacity:0;transform:translateY(10px);transition:opacity .7s ease .35s,transform .9s var(--ease-cine) .35s}
+.ready .hero .lede{opacity:1;transform:none}
+
+/* audience switcher */
+.who{margin-top:30px;opacity:0;transform:translateY(10px);transition:opacity .7s ease .45s,transform .9s var(--ease-cine) .45s}
+.ready .who{opacity:1;transform:none}
+.who-label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-d);margin:0 0 10px}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;background:var(--ink-3);border-radius:999px;padding:5px;max-width:100%}
+.seg button{position:relative;z-index:1;min-height:46px;padding:0 clamp(14px,1.6vw,22px);border:0;background:none;border-radius:999px;color:#d9dbe0;font-weight:700;font-size:15px;white-space:nowrap;transition:color .25s ease}
+.seg button[aria-selected="true"]{color:var(--ink)}
+.seg .thumb{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--o);transition:transform .4s var(--ease-cine),width .4s var(--ease-cine)}
+.who-panel{margin-top:18px;min-height:150px}
+.who-panel p{margin:0 0 18px;color:#e6e7ea;font-size:18px;max-width:46ch}
+.who-panel .acts{display:flex;flex-wrap:wrap;gap:12px}
+.who-panel.swap p,.who-panel.swap .acts{animation:swap .35s var(--ease-out)}
+@keyframes swap{from{opacity:0;transform:translateY(6px);filter:blur(2px)}}
+@media (max-width:560px){.seg{display:grid;grid-auto-columns:auto;width:100%}.seg button{font-size:14px;padding:0 10px}.who-panel .acts .btn{flex:1 1 100%}}
+
+/* diamond cluster — the logo's four rotated tiles, filled with their product photos */
+.dia-wrap{position:relative;width:min(100%,560px);justify-self:center;aspect-ratio:1}
+.dia{position:absolute;inset:14.6%;display:grid;grid-template-columns:1fr 1fr;gap:4.5%;transform:rotate(45deg)}
+.tile{position:relative;border-radius:9%;overflow:hidden;background:var(--ink-3);opacity:0;transform:translate(var(--fx),var(--fy)) scale(.9);transition:transform 1.1s var(--ease-cine),opacity .6s ease}
+.tile:nth-child(1){--fx:-40%;--fy:-40%;--c:#3a3f48}
+.tile:nth-child(2){--fx:40%;--fy:-40%;--c:var(--o)}
+.tile:nth-child(3){--fx:-40%;--fy:40%;--c:var(--o)}
+.tile:nth-child(4){--fx:40%;--fy:40%;--c:#3a3f48}
+.ready .tile{opacity:1;transform:translate(var(--px,0px),var(--py,0px))}
+.ready .tile:nth-child(2){transition-delay:.07s}
+.ready .tile:nth-child(3){transition-delay:.14s}
+.ready .tile:nth-child(4){transition-delay:.21s}
+.settled .tile{transition:opacity .6s ease!important;transition-delay:0s!important}
+.tile img{position:absolute;left:50%;top:50%;width:142%;height:142%;max-width:none;object-fit:cover;transform:translate(-50%,-50%) rotate(-45deg)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 clamp(5px,1vw,9px) var(--c);pointer-events:none}
+.dia-tag{position:absolute;right:0;bottom:6%;background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:600;font-size:14px;line-height:1.25;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:opacity .6s ease .7s,transform .8s var(--ease-cine) .7s}
+.dia-tag b{display:block;font-family:"Barlow Condensed";font-size:26px;line-height:1;color:var(--o-txt);text-transform:uppercase}
+.ready .dia-tag{opacity:1;transform:none}
+@media (max-width:899px){.dia-wrap{width:min(78%,400px);order:-1;margin:-6px 0 -18px}.dia-tag{display:none}}
+
+/* ---------- marquee ---------- */
+.band{background:var(--o);color:var(--ink);overflow:hidden;white-space:nowrap}
+.band .track{display:inline-flex;animation:mq 40s linear infinite}
+.band span{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:clamp(24px,3vw,40px);padding:14px 0;display:inline-flex;align-items:center;gap:28px;margin-right:28px}
+.band span::after{content:"";width:.42em;height:.42em;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (hover:hover){.band:hover .track{animation-play-state:paused}}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(72px,10vw,140px)}
+.sec-head{display:grid;gap:18px;margin-bottom:clamp(32px,5vw,60px)}
+@media (min-width:900px){.sec-head.split{grid-template-columns:1.2fr .8fr;align-items:end}}
+.dark{background:var(--ink);color:#fff}
+
+/* reveal */
+[data-rv]{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform 1s var(--ease-cine)}
+[data-rv].seen{opacity:1;transform:none}
+
+/* ---------- catalog ---------- */
+.cats{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.cats{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(220px,22vw,300px)}
+  .cat.big{grid-column:span 2;grid-row:span 2}
+  .cat.wide{grid-column:span 2}}
+.cat{position:relative;border-radius:var(--r);overflow:hidden;background:#cfcac2;isolation:isolate;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+@media (max-width:759px){.cat{aspect-ratio:4/5}.cat.big{grid-column:span 2;aspect-ratio:16/11}}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s var(--ease-out)}
+.cat::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,23,27,0) 35%,rgba(21,23,27,.88) 100%)}
+.cat .body{padding:clamp(12px,1.6vw,22px);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.cat h3{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:clamp(18px,4.6vw,24px);line-height:.95;margin:0;padding-right:4px;-webkit-hyphens:auto;hyphens:auto}
+@media (min-width:760px){.cat h3{font-size:clamp(22px,1.9vw,30px)}}
+.cat.big h3{font-size:clamp(34px,4.4vw,64px)}
+.add{position:absolute;top:12px;right:12px;flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);transition:transform .16s var(--ease-out),background-color .25s ease}
+.add:active{transform:scale(.92)}
+.add svg{width:22px;height:22px;grid-area:1/1}
+.add .ck{opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .3s var(--ease-out)}
+.add .pl{transition:opacity .2s ease,transform .3s var(--ease-out)}
+.cat.sel .add{background:var(--o)}
+.cat.sel .add .pl{opacity:0;transform:rotate(90deg) scale(.6)}
+.cat.sel .add .ck{opacity:1;transform:none}
+.cat::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 0 var(--o);pointer-events:none;transition:box-shadow .3s var(--ease-out)}
+.cat.sel::after{box-shadow:inset 0 0 0 4px var(--o)}
+.cat .flag{position:absolute;top:12px;left:12px;background:var(--o);color:var(--ink);font-weight:700;font-size:13px;padding:6px 10px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:opacity .2s ease,transform .3s var(--ease-out)}
+.cat.sel .flag{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+  .cat:hover img{transform:scale(1.05)}
+  .add:hover{transform:scale(1.06)}
+}
+.cat-foot{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-top:26px;color:var(--mute)}
+.cat-foot p{margin:0;max-width:60ch}
+
+/* ---------- steps ---------- */
+.steps{position:relative;display:grid;gap:18px;list-style:none;padding:0;margin:0}
+@media (min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:24px}}
+.step{position:relative;background:var(--ink-2);border:1px solid var(--line-d);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);overflow:hidden}
+.step .num{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(84px,9vw,140px);line-height:.8;color:transparent;-webkit-text-stroke:2px #4a4f59;transition:color .6s ease,-webkit-text-stroke-color .6s ease}
+.step.seen .num{color:var(--o);-webkit-text-stroke-color:var(--o)}
+.step:nth-child(2).seen .num{transition-delay:.15s}
+.step:nth-child(3).seen .num{transition-delay:.3s}
+.step .ic{position:absolute;top:clamp(24px,2.6vw,36px);right:clamp(24px,2.6vw,36px);width:52px;height:52px;border-radius:14px;background:var(--ink-3);display:grid;place-items:center;color:var(--o)}
+.step .ic svg{width:26px;height:26px}
+.step h3{font-size:24px;line-height:1.15;margin:22px 0 8px;font-weight:700}
+.step p{margin:0;color:var(--mute-d)}
+.rail{height:3px;background:var(--line-d);border-radius:2px;margin:0 0 28px;overflow:hidden}
+.rail i{display:block;height:100%;width:100%;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease-cine)}
+.rail.seen i{transform:none}
+
+/* ---------- clients ---------- */
+.clients{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:700px){.clients{grid-template-columns:1fr 1fr}}
+.client{background:#fff;border-radius:var(--r);border:1px solid var(--line);min-height:clamp(150px,16vw,210px);display:grid;place-items:center;padding:28px}
+.client img{max-height:80px;width:auto;max-width:82%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .5s ease .3s,opacity .5s ease .3s}
+.client.sal img{max-height:44px}
+.client.seen img{filter:none;opacity:1}
+
+/* ---------- quote / supplier form ---------- */
+.q{position:relative;background:var(--ink);color:#fff;overflow:clip}
+.q::before{content:"";position:absolute;right:-10%;bottom:-30%;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(255,121,0,.16),transparent);pointer-events:none}
+.q-grid{position:relative;display:grid;gap:clamp(32px,5vw,72px)}
+.q-grid>*{min-width:0}
+@media (min-width:1000px){.q-grid{grid-template-columns:.85fr 1.15fr;align-items:start}.q-aside{position:sticky;top:calc(var(--hdr) + 32px)}}
+.q-aside .h2{font-size:clamp(44px,6vw,92px)}
+.contact-list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:10px}
+.contact-list a{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 18px 8px 8px;border-radius:14px;background:var(--ink-2);border:1px solid var(--line-d);font-weight:600;overflow-wrap:anywhere;transition:border-color .2s ease}
+.contact-list .ci{width:42px;height:42px;border-radius:10px;background:var(--ink-3);display:grid;place-items:center;color:var(--o);flex:none}
+.contact-list .ci svg{width:20px;height:20px}
+.contact-list small{display:block;color:var(--mute-d);font-weight:500;font-size:13px}
+@media (hover:hover) and (pointer:fine){.contact-list a:hover{border-color:var(--o)}}
+
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,36px);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.ftabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:16px;padding:5px;margin-bottom:26px}
+.ftabs button{position:relative;z-index:1;min-height:52px;border:0;background:none;border-radius:12px;font-weight:700;font-size:16px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px;transition:color .25s ease;padding:0 8px}
+.ftabs button svg{width:20px;height:20px;flex:none}
+.ftabs button[aria-selected="true"]{color:var(--ink)}
+.ftabs .thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:#fff;border-radius:12px;box-shadow:0 4px 14px -6px rgba(0,0,0,.25);transition:transform .4s var(--ease-cine)}
+.ftabs[data-i="1"] .thumb{transform:translateX(100%)}
+@media (max-width:420px){.ftabs button{font-size:14px}.ftabs button svg{display:none}}
+
+fieldset{border:0;padding:0;margin:0 0 28px;min-width:0}
+legend{padding:0;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;display:flex;align-items:center;gap:10px;width:100%}
+legend .st{width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:0;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--paper);border:1.5px solid transparent;font-weight:600;font-size:15px;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .16s var(--ease-out);user-select:none}
+.chip span::before{content:"";width:9px;height:9px;transform:rotate(45deg);border-radius:2px;background:#c4bfb6;transition:background-color .2s ease}
+.chip input:checked+span{background:var(--ink);color:#fff}
+.chip input:checked+span::before{background:var(--o)}
+.chip input:focus-visible+span{outline:3px solid var(--o);outline-offset:2px}
+.chip span:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.chip span:hover{border-color:var(--ink)}}
+
+.seg2{display:inline-grid;grid-auto-flow:column;gap:6px;background:var(--paper);padding:5px;border-radius:14px}
+.seg2 label{position:relative}
+.seg2 input{position:absolute;opacity:0;pointer-events:none}
+.seg2 span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease}
+.seg2 input:checked+span{background:#fff;box-shadow:0 3px 10px -5px rgba(0,0,0,.3)}
+.seg2 input:focus-visible+span{outline:3px solid var(--o)}
+@media (max-width:460px){.seg2{display:grid;grid-auto-flow:row;width:100%}}
+
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px 120px 44px;gap:8px;align-items:center}
+.row.enter{animation:rowin .35s var(--ease-out)}
+@keyframes rowin{from{opacity:0;transform:translateY(-6px)}}
+.row.leave{animation:rowout .2s ease forwards}
+@keyframes rowout{to{opacity:0;transform:translateX(8px)}}
+@media (max-width:560px){.row{grid-template-columns:1fr 1fr 44px;padding-bottom:10px;border-bottom:1px dashed var(--line)}.row .pname{grid-column:1/-1}}
+.del{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;transition:background-color .2s ease,color .2s ease}
+.del svg{width:18px;height:18px}
+@media (hover:hover) and (pointer:fine){.del:hover{background:#fde8df;color:var(--err)}}
+.add-row{margin-top:12px;min-height:48px;padding:0 18px;border-radius:12px;border:1.5px dashed #b9b3a9;background:none;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s ease,background-color .2s ease,transform .16s var(--ease-out)}
+.add-row:active{transform:scale(.97)}
+.add-row svg{width:18px;height:18px;color:var(--o-txt)}
+@media (hover:hover) and (pointer:fine){.add-row:hover{border-color:var(--ink);background:var(--paper)}}
+
+.fld{display:grid;gap:6px;min-width:0;align-content:start}
+.fld label{font-weight:600;font-size:14px}
+.fld .opt{color:var(--mute);font-weight:500}
+.in{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1.5px solid #cfc9bf;background:#fff;font-size:16px;transition:border-color .2s ease,box-shadow .2s ease;appearance:none;-webkit-appearance:none}
+textarea.in{min-height:96px;resize:vertical;line-height:1.45}
+select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2315171b' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.in:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,121,0,.28)}
+.in::placeholder{color:#7d818a}
+.fld.bad .in{border-color:var(--err)}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:0}
+.err:empty{display:none}
+.mt{margin-top:14px}
+.grid2{display:grid;gap:14px}
+@media (min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+
+.preview{background:#ece6db;border-radius:16px;padding:16px}
+.preview .ph{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--mute);margin-bottom:10px}
+.preview .ph svg{width:18px;height:18px;color:#1a8a49}
+.bubble{background:#dcf8c6;color:#14251a;border-radius:12px 12px 4px 12px;padding:12px 14px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;margin-left:auto;max-width:96%;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.send{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.send .btn{flex:1 1 220px}
+.fine{font-size:14px;color:var(--mute);margin:14px 0 0}
+
+.done{text-align:center;padding:clamp(20px,5vw,48px) 0}
+.done:focus{outline:0}
+.done svg{width:88px;height:88px;margin:0 auto 18px;display:block}
+.done circle,.done path{stroke-dasharray:100;stroke-dashoffset:100}
+.done.play circle{animation:draw .6s var(--ease-out) forwards}
+.done.play path{animation:draw .45s var(--ease-out) .35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:clamp(34px,4vw,48px);line-height:1;margin:0 0 10px}
+.done p{color:var(--mute);margin:0 auto 22px;max-width:44ch}
+.pane-in{animation:panein .4s var(--ease-out)}
+@keyframes panein{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- CTA + footer ---------- */
+.cta{position:relative;min-height:min(80vh,720px);display:grid;align-items:end;color:#fff;isolation:isolate;overflow:clip;background:var(--ink)}
+.cta picture{position:absolute;inset:0;z-index:-2}
+.cta img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(var(--s,1.12))}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,23,27,.94) 0%,rgba(21,23,27,.7) 45%,rgba(21,23,27,.12) 100%),linear-gradient(0deg,rgba(21,23,27,.75),transparent 45%)}
+@media (max-width:700px){.cta::before{background:linear-gradient(0deg,rgba(21,23,27,.96) 30%,rgba(21,23,27,.35) 75%,rgba(21,23,27,.1))}}
+.cta .wrap{padding-block:clamp(64px,10vw,120px)}
+.cta .h2{max-width:12ch}
+.cta .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+footer{background:var(--ink);color:#c9ccd2;padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
+.ft{display:grid;gap:36px}
+@media (min-width:860px){.ft{grid-template-columns:1.3fr 1fr 1fr}}
+.ft-logo{display:inline-block;background:#fff;border-radius:16px;padding:14px 18px}
+.ft-logo img{width:200px;height:auto}
+.ft h4{color:#fff;margin:0 0 8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.ft ul{list-style:none;margin:0;padding:0;display:grid}
+.ft ul a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+@media (hover:hover) and (pointer:fine){.ft ul a:hover{color:var(--o-hi)}}
+.word{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:clamp(38px,10.4vw,168px);line-height:.85;color:var(--ink-3);margin:48px 0 20px;white-space:nowrap;overflow:hidden;letter-spacing:-.01em}
+.legal{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line-d);padding-top:20px;font-size:14px}
+
+/* ---------- floating ---------- */
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;display:none;align-items:center;gap:10px}
+@media (min-width:900px){.fab{display:flex}}
+.fab .list{transform:translateY(20px) scale(.95);opacity:0;pointer-events:none;transition:transform .35s var(--ease-out),opacity .25s ease;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.fab .list.on{transform:none;opacity:1;pointer-events:auto}
+.fab .wab{width:58px;height:58px;border-radius:50%;background:#25d366;color:#0b2b17;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transition:transform .16s var(--ease-out)}
+.fab .wab svg{width:28px;height:28px}
+.fab .wab:active{transform:scale(.95)}
+.fab.away{opacity:0;pointer-events:none;transition:opacity .2s ease}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ease-out)}
+.dock.on{transform:none}
+.dock .btn{flex:1}
+.dock .wab{flex:none;width:52px;padding:0;--bg:#25d366;--fg:#0b2b17}
+@media (min-width:900px){.dock{display:none}}
+@media (max-width:899px){footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
+
+/* ---------- reduced motion / no-js ---------- */
+.rm *,.rm *::before,.rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+.rm .band .track{animation:none!important}
+.rm .cta img{transform:none!important}
+.rm .tile{transform:none!important}
+.no-js [data-rv],.no-js .hero h1 .ln>span,.no-js .hero .lede,.no-js .who,.no-js .tile,.no-js .dia-tag{opacity:1!important;transform:none!important}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove("no-js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm");</script>
+<a class="skip" href="#cotizar">Ir al cotizador</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l.9.9L6.5 4.8M4 11.5l.9.9 1.6-1.6M4 17.5l.9.9 1.6-1.6"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v3a2 2 0 01-2.2 2A18.8 18.8 0 012.5 5.2 2 2 0 014.5 3h3a1.6 1.6 0 011.6 1.3l.6 3a1.6 1.6 0 01-.5 1.5L7.6 10.4a15 15 0 006 6l1.6-1.6a1.6 1.6 0 011.5-.5l3 .6a1.6 1.6 0 011.3 1.6z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zm8.4-18.2A11.8 11.8 0 001.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0012 23.8 11.8 11.8 0 0020.4 3.6z"/></symbol>
+</svg>
+
+<div class="top"><div class="wrap"><span>Atención a empresas y profesionales</span><span class="t2">Soluciones para mantener tu empresa en operación</span><a href="tel:+522461010068">246 101 0068</a></div></div>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Ferretería Herramientas y Más, inicio"><img src="assets/img/logo-header.webp" width="720" height="264" alt="Ferretería Herramientas y Más"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#productos">Productos</a>
+      <a href="#como">Cómo cotizar</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#cotizar" data-mode="prov">Proveedores</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn hd-cta list-pill" href="#cotizar" data-mode="quote">Solicitar cotización <span class="n" data-count aria-hidden="true">0</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menú móvil">
+  <a href="#productos">Productos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#como">Cómo cotizar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#clientes">Clientes <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#cotizar" data-mode="prov">Proveedores <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#contacto">Contacto <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="btn" href="#cotizar" data-mode="quote">Solicitar cotización</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <span class="kick">Suministro ferretero para empresas</span>
+      <h1 class="disp" id="h1" style="margin-top:18px">
+        <span class="ln"><span>Herramientas</span></span>
+        <span class="ln"><span>y soluciones</span></span>
+        <span class="ln"><span>para tu <span class="o">operación.</span></span></span>
+      </h1>
+      <p class="lede">Ferretería, herramientas y consumibles para las necesidades de mantenimiento de tu empresa.</p>
+
+      <div class="who">
+        <p class="who-label" id="who-l">¿Quién eres?</p>
+        <div class="seg" role="tablist" aria-labelledby="who-l" id="seg">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" role="tab" id="w-emp" aria-selected="true" aria-controls="who-panel" data-who="emp">Empresa</button>
+          <button type="button" role="tab" id="w-neg" aria-selected="false" aria-controls="who-panel" data-who="neg" tabindex="-1">Negocio o profesional</button>
+          <button type="button" role="tab" id="w-prov" aria-selected="false" aria-controls="who-panel" data-who="prov" tabindex="-1">Proveedor</button>
+        </div>
+        <div class="who-panel" id="who-panel" role="tabpanel" aria-labelledby="w-emp">
+          <p data-who-txt>Envíanos tu lista de materiales, marcas o especificaciones y cotiza lo que tu operación necesita.</p>
+          <div class="acts">
+            <a class="btn" href="#cotizar" data-who-cta data-mode="quote"><span>Armar mi cotización</span> <svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn ghost" href="#productos" data-who-2>Explorar categorías</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dia-wrap" aria-hidden="true">
+      <div class="dia" id="dia">
+        <div class="tile"><img src="assets/img/cat-herramientas.webp" width="900" height="900" alt="" fetchpriority="high"></div>
+        <div class="tile"><img src="assets/img/cat-electrico.webp" width="900" height="900" alt=""></div>
+        <div class="tile"><img src="assets/img/cat-tornilleria.webp" width="900" height="900" alt=""></div>
+        <div class="tile"><img src="assets/img/cat-plomeria.webp" width="900" height="900" alt=""></div>
+      </div>
+      <div class="dia-tag"><b>8 categorías</b>de material ferretero</div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<!-- CATÁLOGO -->
+<section class="sec" id="productos" aria-labelledby="p-t">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <span class="kick" data-rv>Productos para cada necesidad</span>
+        <h2 class="disp h2" id="p-t" data-rv style="margin-top:14px">Arma tu lista.</h2>
+      </div>
+      <p class="lede" data-rv>Material ferretero, eléctrico, hidráulico y para mantenimiento. Toca <b>+</b> en cada categoría que necesitas y se agrega a tu cotización.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="cat-foot">
+      <p id="cat-status" aria-live="polite">Aún no has agregado categorías.</p>
+      <a class="btn dark-btn" href="#cotizar" data-mode="quote">Continuar a mi cotización <svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO COTIZAR -->
+<section class="sec dark" id="como" aria-labelledby="c-t">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <span class="kick" data-rv>Así funciona</span>
+        <h2 class="disp h2" id="c-t" data-rv style="margin-top:14px">Cotiza los productos que necesitas.</h2>
+      </div>
+      <p class="lede" data-rv>Envíanos tu lista de materiales, marcas o especificaciones.</p>
+    </div>
+    <div class="rail" id="rail" aria-hidden="true"><i></i></div>
+    <ol class="steps">
+      <li class="step" data-step><div class="num" aria-hidden="true">01</div><span class="ic" aria-hidden="true"><svg><use href="#i-list"/></svg></span><h3>Comparte tu lista</h3><p>Indica productos, cantidades, marcas o especificaciones.</p></li>
+      <li class="step" data-step><div class="num" aria-hidden="true">02</div><span class="ic" aria-hidden="true"><svg><use href="#i-quote"/></svg></span><h3>Consulta tu cotización</h3><p>Revisa los productos y opciones disponibles para tu compra.</p></li>
+      <li class="step" data-step><div class="num" aria-hidden="true">03</div><span class="ic" aria-hidden="true"><svg><use href="#i-box"/></svg></span><h3>Confirma tu pedido</h3><p>Confirma cantidades y detalles de compra con nuestro equipo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section class="sec" id="clientes" aria-labelledby="cl-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick" data-rv>Confianza empresarial</span>
+      <h2 class="disp h2" id="cl-t" data-rv>Nuestros clientes.</h2>
+    </div>
+    <div class="clients">
+      <div class="client sal" data-rv><img src="assets/img/salaverry.webp" width="641" height="58" alt="Salaverry" loading="lazy" decoding="async"></div>
+      <div class="client" data-rv><img src="assets/img/providencia.webp" width="813" height="359" alt="Grupo Textil Providencia" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COTIZADOR / PROVEEDORES -->
+<!-- PENDIENTE: conectar este formulario a un envío en servidor (correo o CRM). Hoy arma el mensaje y lo abre en WhatsApp (246 101 0068) o en el correo contacto@ferreteriaymas.com.mx. -->
+<section class="sec q" id="cotizar" aria-labelledby="q-t">
+  <div class="wrap q-grid">
+    <div class="q-aside">
+      <span class="kick" id="q-kick">Cotizador</span>
+      <h2 class="disp h2" id="q-t" style="margin-top:14px">Hablemos de tu próximo requerimiento.</h2>
+      <p class="lede" id="q-lede">Encuentra productos ferreteros para tu empresa, negocio o proyecto.</p>
+      <ul class="contact-list" id="contacto">
+        <li><a href="https://wa.me/522461010068" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small>246 101 0068</span></a></li>
+        <li><a href="tel:+522461010068"><span class="ci" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><span><small>Teléfono</small>246 101 0068</span></a></li>
+        <li><a href="mailto:contacto@ferreteriaymas.com.mx"><span class="ci" aria-hidden="true"><svg><use href="#i-mail"/></svg></span><span><small>Correo</small>contacto@ferreteriaymas.com.mx</span></a></li>
+      </ul>
+      <!-- PENDIENTE: dirección, horario de atención y redes sociales (no publicados en el sitio actual) -->
+    </div>
+
+    <div class="card">
+      <div class="ftabs" role="tablist" aria-label="Tipo de solicitud" id="ftabs" data-i="0">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="t-quote" aria-selected="true" aria-controls="f-quote"><svg aria-hidden="true"><use href="#i-quote"/></svg>Solicitar cotización</button>
+        <button type="button" role="tab" id="t-prov" aria-selected="false" aria-controls="f-prov" tabindex="-1"><svg aria-hidden="true"><use href="#i-truck"/></svg>Soy proveedor</button>
+      </div>
+
+      <!-- Cotización -->
+      <form id="f-quote" role="tabpanel" aria-labelledby="t-quote" novalidate>
+        <fieldset>
+          <legend><span class="st">1</span>Tipo de cliente</legend>
+          <div class="seg2">
+            <label><input type="radio" name="ctype" value="Empresa" checked><span>Empresa</span></label>
+            <label><input type="radio" name="ctype" value="Negocio o profesional"><span>Negocio o profesional</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="st">2</span>Categorías</legend>
+          <div class="chips" id="q-cats"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="st">3</span>Tu lista de productos</legend>
+          <div class="rows" id="rows"></div>
+          <button type="button" class="add-row" id="add-row"><svg aria-hidden="true"><use href="#i-plus"/></svg>Agregar producto</button>
+          <div class="fld mt"><label for="q-notes">Marcas, especificaciones o comentarios <span class="opt">(opcional)</span></label><textarea class="in" id="q-notes" name="notes" placeholder="Ej. marca preferida, medidas, fecha en que lo necesitas…"></textarea></div>
+          <p class="err mt" id="q-items-err" role="alert"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span class="st">4</span>Tus datos</legend>
+          <div class="grid2">
+            <div class="fld"><label for="q-name">Nombre</label><input class="in" id="q-name" name="name" autocomplete="name" required><p class="err" id="q-name-e"></p></div>
+            <div class="fld"><label for="q-co">Empresa <span class="opt">(opcional)</span></label><input class="in" id="q-co" name="company" autocomplete="organization"></div>
+          </div>
+          <div class="grid2 mt">
+            <div class="fld"><label for="q-tel">Teléfono</label><input class="in" id="q-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required><p class="err" id="q-tel-e"></p></div>
+            <div class="fld"><label for="q-mail">Correo <span class="opt">(opcional)</span></label><input class="in" id="q-mail" name="email" type="email" autocomplete="email"><p class="err" id="q-mail-e"></p></div>
+          </div>
+        </fieldset>
+        <div class="preview"><div class="ph"><svg aria-hidden="true"><use href="#i-wa"/></svg>Así llegará tu mensaje</div><div class="bubble" id="q-prev"></div></div>
+        <div class="send">
+          <button class="btn wa" type="submit" data-via="wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+          <button class="btn ghost" type="submit" data-via="mail" style="color:var(--ink)"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button>
+        </div>
+        <p class="fine">Se abrirá WhatsApp o tu correo con la solicitud ya redactada; solo tienes que enviarla.</p>
+      </form>
+
+      <!-- Proveedores -->
+      <!-- PENDIENTE: confirmar con la empresa que recibe propuestas de proveedores y a qué contacto deben llegar -->
+      <form id="f-prov" role="tabpanel" aria-labelledby="t-prov" novalidate hidden>
+        <fieldset>
+          <legend><span class="st">1</span>Tu empresa</legend>
+          <div class="grid2">
+            <div class="fld"><label for="p-co">Empresa</label><input class="in" id="p-co" name="company" autocomplete="organization" required><p class="err" id="p-co-e"></p></div>
+            <div class="fld"><label for="p-name">Nombre de contacto</label><input class="in" id="p-name" name="name" autocomplete="name" required><p class="err" id="p-name-e"></p></div>
+          </div>
+          <div class="grid2 mt">
+            <div class="fld"><label for="p-tel">Teléfono</label><input class="in" id="p-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required><p class="err" id="p-tel-e"></p></div>
+            <div class="fld"><label for="p-mail">Correo</label><input class="in" id="p-mail" name="email" type="email" autocomplete="email" required><p class="err" id="p-mail-e"></p></div>
+          </div>
+          <div class="fld mt"><label for="p-kind">Tipo de empresa</label>
+            <select class="in" id="p-kind" name="kind"><option>Fabricante</option><option>Distribuidor</option><option>Importador</option><option>Mayorista</option><option>Otro</option></select></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="st">2</span>¿Qué categorías surtes?</legend>
+          <div class="chips" id="p-cats"></div>
+          <p class="err mt" id="p-cats-err" role="alert"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span class="st">3</span>Tu propuesta</legend>
+          <div class="fld"><label for="p-brands">Marcas que manejas <span class="opt">(opcional)</span></label><input class="in" id="p-brands" name="brands"></div>
+          <div class="fld mt"><label for="p-msg">Mensaje <span class="opt">(opcional)</span></label><textarea class="in" id="p-msg" name="msg" placeholder="Cuéntanos sobre tus productos, cobertura o catálogo."></textarea></div>
+        </fieldset>
+        <div class="preview"><div class="ph"><svg aria-hidden="true"><use href="#i-mail"/></svg>Así llegará tu mensaje</div><div class="bubble" id="p-prev"></div></div>
+        <div class="send">
+          <button class="btn" type="submit" data-via="mail"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button>
+          <button class="btn ghost" type="submit" data-via="wa" style="color:var(--ink)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+        </div>
+        <p class="fine">Puedes adjuntar tu catálogo en el correo antes de enviarlo.</p>
+      </form>
+
+      <div class="done" id="done" hidden tabindex="-1" role="status">
+        <svg viewBox="0 0 88 88" aria-hidden="true"><circle pathLength="100" cx="44" cy="44" r="40" fill="none" stroke="#ff7900" stroke-width="5"/><path pathLength="100" d="M27 45l12 12 23-25" fill="none" stroke="#15171b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 id="done-t">¡Listo!</h3>
+        <p id="done-p">Se abrió tu solicitud. Envía el mensaje y nuestro equipo te responderá.</p>
+        <button class="btn dark-btn" type="button" id="again">Hacer otra solicitud</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" aria-labelledby="cta-t">
+  <picture>
+    <source media="(max-width:700px)" srcset="assets/img/hero-m.webp">
+    <img src="assets/img/hero.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" id="cta-img">
+  </picture>
+  <div class="wrap">
+    <span class="kick">Ferretería Herramientas y Más</span>
+    <h2 class="disp h2" id="cta-t" style="margin-top:14px">Soluciones para mantener tu empresa en operación.</h2>
+    <div class="acts">
+      <a class="btn" href="#cotizar" data-mode="quote">Solicitar cotización <svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn wa" href="https://wa.me/522461010068?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="ft-logo" href="#inicio" aria-label="Inicio"><img src="assets/img/logo-footer.webp" width="720" height="268" alt="Ferretería Herramientas y Más" loading="lazy"></a>
+        <p style="max-width:36ch;margin:18px 0 0">Suministro ferretero para empresas. Herramientas, consumibles y materiales para mantenimiento y operación.</p>
+      </div>
+      <div><h4>Sitio</h4><ul><li><a href="#productos">Productos</a></li><li><a href="#como">Cómo cotizar</a></li><li><a href="#clientes">Clientes</a></li><li><a href="#cotizar" data-mode="prov">Proveedores</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="https://wa.me/522461010068" target="_blank" rel="noopener">WhatsApp 246 101 0068</a></li><li><a href="tel:+522461010068">Tel. 246 101 0068</a></li><li><a href="mailto:contacto@ferreteriaymas.com.mx">contacto@ferreteriaymas.com.mx</a></li></ul></div>
+    </div>
+    <div class="word" aria-hidden="true">Herramientas y más</div>
+    <div class="legal"><span>© <span id="yr">2026</span> Ferretería Herramientas y Más</span><span>Precios y disponibilidad se confirman en cada cotización.</span></div>
+  </div>
+</footer>
+
+<div class="fab" id="fab">
+  <a class="btn dark-btn list" id="fab-list" href="#cotizar" data-mode="quote" tabindex="-1" aria-hidden="true"><svg aria-hidden="true"><use href="#i-list"/></svg><span>Mi lista · <b data-count>0</b></span></a>
+  <a class="wab" href="https://wa.me/522461010068?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
+<div class="dock" id="dock">
+  <a class="btn" href="#cotizar" data-mode="quote" id="dock-cta">Cotizar mi lista</a>
+  <a class="btn wab" href="https://wa.me/522461010068?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
+
+<script>
+(function(){
+"use strict";
+var WA = "522461010068", MAIL = "contacto@ferreteriaymas.com.mx";
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var RM = document.documentElement.classList.contains("rm");
+var reflow = function(el){ return el.offsetWidth; };
+
+var CATS = [
+  { id:"herramientas", name:"Herramientas" },
+  { id:"tornilleria",  name:"Tornillería y fijación" },
+  { id:"electrico",    name:"Material eléctrico" },
+  { id:"plomeria",     name:"Plomería" },
+  { id:"pinturas",     name:"Pinturas y recubrimientos" },
+  { id:"canaletas",    name:"Canaletas y accesorios" },
+  { id:"jarceria",     name:"Jarcería y limpieza" },
+  { id:"jardineria",   name:"Jardinería y podadoras" }
+];
+var picked = [];
+function nameOf(id){ for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name; return id; }
+function has(id){ return picked.indexOf(id) > -1; }
+function toggle(id, on){ var i = picked.indexOf(id); if (on && i < 0) picked.push(id); if (!on && i > -1) picked.splice(i, 1); }
+
+/* ---------- marquee ---------- */
+var t = CATS.map(function(c){ return "<span>" + c.name + "</span>"; }).join("");
+$("#track").innerHTML = t + t;
+
+/* ---------- catalog tiles ---------- */
+$("#cats").innerHTML = CATS.map(function(c, i){
+  var cls = i === 0 ? " big" : (i === 7 ? " wide" : "");
+  return '<article class="cat' + cls + '" data-id="' + c.id + '" data-rv>' +
+    '<img src="assets/img/cat-' + c.id + '.webp" width="900" height="900" alt="" loading="lazy" decoding="async">' +
+    '<span class="flag" aria-hidden="true">En tu lista</span>' +
+    '<div class="body"><h3>' + c.name + '</h3>' +
+    '<button class="add" type="button" aria-pressed="false" aria-label="Agregar ' + c.name + ' a mi cotización">' +
+    '<svg class="pl" aria-hidden="true"><use href="#i-plus"/></svg><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></button></div></article>';
+}).join("");
+
+function chipHTML(name){
+  return CATS.map(function(c){
+    return '<label class="chip"><input type="checkbox" name="' + name + '" value="' + c.id + '"><span>' + c.name + '</span></label>';
+  }).join("");
+}
+$("#q-cats").innerHTML = chipHTML("qcat");
+$("#p-cats").innerHTML = chipHTML("pcat");
+
+function syncPicked(source){
+  $$(".cat").forEach(function(el){
+    var on = has(el.dataset.id);
+    el.classList.toggle("sel", on);
+    var b = $(".add", el); b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", (on ? "Quitar " : "Agregar ") + nameOf(el.dataset.id) + (on ? " de" : " a") + " mi cotización");
+  });
+  $$('#q-cats input').forEach(function(i){ i.checked = has(i.value); });
+  var n = picked.length;
+  $$("[data-count]").forEach(function(el){
+    el.textContent = n;
+    if (el.classList.contains("n")) {
+      el.classList.toggle("on", n > 0);
+      if (source === "tile" && !RM) { el.classList.remove("bump"); reflow(el); el.classList.add("bump"); }
+    }
+  });
+  var fl = $("#fab-list"); fl.classList.toggle("on", n > 0); fl.setAttribute("aria-hidden", n ? "false" : "true"); fl.tabIndex = n ? 0 : -1;
+  $("#dock-cta").textContent = n ? "Cotizar mi lista (" + n + ")" : "Cotizar mi lista";
+  $("#cat-status").textContent = n ? (n === 1 ? "1 categoría en tu lista: " : n + " categorías en tu lista: ") + picked.map(nameOf).join(", ") + "." : "Aún no has agregado categorías.";
+  updatePreview();
+}
+$("#cats").addEventListener("click", function(e){
+  var b = e.target.closest(".add"); if (!b) return;
+  var id = b.closest(".cat").dataset.id;
+  toggle(id, !has(id));
+  syncPicked("tile");
+});
+$("#q-cats").addEventListener("change", function(e){
+  toggle(e.target.value, e.target.checked);
+  $("#q-items-err").textContent = "";
+  syncPicked("form");
+});
+
+/* ---------- header / menu ---------- */
+var hd = $("#hd"), burger = $("#burger"), sheet = $("#sheet");
+function setMenu(open){ if (open) sheet.style.top = Math.max(0, hd.getBoundingClientRect().bottom) + "px"; burger.setAttribute("aria-expanded", open ? "true" : "false"); burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú"); sheet.classList.toggle("open", open); }
+burger.addEventListener("click", function(){ setMenu(burger.getAttribute("aria-expanded") !== "true"); });
+sheet.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sheet.classList.contains("open")) { setMenu(false); burger.focus(); } });
+
+/* ---------- audience switcher ---------- */
+var WHO = {
+  emp:  { txt:"Envíanos tu lista de materiales, marcas o especificaciones y cotiza lo que tu operación necesita.", cta:"Armar mi cotización", mode:"quote", ctype:"Empresa", two:"Explorar categorías" },
+  neg:  { txt:"Encuentra productos ferreteros para tu negocio o proyecto: herramientas, consumibles y material para mantenimiento.", cta:"Cotizar para mi negocio", mode:"quote", ctype:"Negocio o profesional", two:"Explorar categorías" },
+  prov: { txt:"¿Fabricas o distribuyes productos ferreteros? Preséntanos tu empresa y las categorías que surtes.", cta:"Enviar mi propuesta", mode:"prov", two:"Ver categorías" }
+};
+var seg = $("#seg"), thumb = $(".thumb", seg), tabs = $$("button", seg), whoPanel = $("#who-panel");
+function placeThumb(btn){ thumb.style.width = btn.offsetWidth + "px"; thumb.style.transform = "translateX(" + btn.offsetLeft + "px)"; }
+function pickWho(btn, focus){
+  tabs.forEach(function(b){ var on = b === btn; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+  if (focus) btn.focus();
+  placeThumb(btn);
+  var w = WHO[btn.dataset.who];
+  whoPanel.setAttribute("aria-labelledby", btn.id);
+  $("[data-who-txt]").textContent = w.txt;
+  var cta = $("[data-who-cta]"); $("span", cta).textContent = w.cta; cta.dataset.mode = w.mode;
+  $("[data-who-2]").textContent = w.two;
+  if (w.ctype) { var r = $('input[name="ctype"][value="' + w.ctype + '"]'); if (r) r.checked = true; }
+  if (!RM) { whoPanel.classList.remove("swap"); reflow(whoPanel); whoPanel.classList.add("swap"); }
+  updatePreview();
+}
+tabs.forEach(function(b, i){
+  b.addEventListener("click", function(){ pickWho(b); });
+  b.addEventListener("keydown", function(e){
+    var k = e.key, j = k === "ArrowRight" ? i + 1 : k === "ArrowLeft" ? i - 1 : k === "Home" ? 0 : k === "End" ? tabs.length - 1 : null;
+    if (j === null) return; e.preventDefault(); pickWho(tabs[(j + tabs.length) % tabs.length], true);
+  });
+});
+function rethumb(){ placeThumb($('[aria-selected="true"]', seg)); }
+rethumb();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(rethumb);
+addEventListener("resize", rethumb);
+
+/* ---------- form tabs ---------- */
+var ftabs = $("#ftabs"), fbtn = $$("button", ftabs), fQuote = $("#f-quote"), fProv = $("#f-prov"), done = $("#done");
+var mode = "quote";
+function setMode(m, focus){
+  mode = m; var i = m === "prov" ? 1 : 0;
+  ftabs.dataset.i = i;
+  fbtn.forEach(function(b, k){ b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; });
+  if (focus) fbtn[i].focus();
+  done.hidden = true;
+  fQuote.hidden = i !== 0; fProv.hidden = i !== 1;
+  var f = i ? fProv : fQuote;
+  if (!RM) { f.classList.remove("pane-in"); reflow(f); f.classList.add("pane-in"); }
+  $("#q-kick").textContent = i ? "Proveedores" : "Cotizador";
+  $("#q-t").textContent = i ? "Trabajemos juntos." : "Hablemos de tu próximo requerimiento.";
+  $("#q-lede").textContent = i ? "Si fabricas o distribuyes productos ferreteros, cuéntanos qué surtes y te contactamos." : "Encuentra productos ferreteros para tu empresa, negocio o proyecto.";
+  updatePreview();
+}
+fbtn.forEach(function(b, k){
+  b.addEventListener("click", function(){ setMode(k ? "prov" : "quote"); });
+  b.addEventListener("keydown", function(e){ if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); setMode(k ? "quote" : "prov", true); } });
+});
+document.addEventListener("click", function(e){
+  var a = e.target.closest("a[data-mode]"); if (a) setMode(a.dataset.mode);
+});
+
+/* ---------- line items ---------- */
+var rows = $("#rows"), UNITS = ["Pieza","Caja","Paquete","Juego","Metro","Rollo","Kilo","Litro","Galón","Cubeta"];
+var rid = 0;
+function addRow(focus){
+  rid++;
+  var r = document.createElement("div"); r.className = "row" + (RM || !focus ? "" : " enter");
+  r.innerHTML = '<div class="fld pname"><label class="sr" for="pn' + rid + '">Producto ' + rid + '</label><input class="in" id="pn' + rid + '" placeholder="Producto o especificación" data-k="name"></div>' +
+    '<div class="fld"><label class="sr" for="pq' + rid + '">Cantidad</label><input class="in" id="pq' + rid + '" type="number" min="1" inputmode="numeric" placeholder="Cant." data-k="qty"></div>' +
+    '<div class="fld"><label class="sr" for="pu' + rid + '">Unidad</label><select class="in" id="pu' + rid + '" data-k="unit">' + UNITS.map(function(u){ return "<option>" + u + "</option>"; }).join("") + '</select></div>' +
+    '<button type="button" class="del" aria-label="Quitar producto"><svg aria-hidden="true"><use href="#i-x"/></svg></button>';
+  rows.appendChild(r);
+  if (focus) $("input", r).focus();
+  updateDel();
+}
+function updateDel(){ var all = $$(".row", rows); all.forEach(function(r){ $(".del", r).style.visibility = all.length > 1 ? "visible" : "hidden"; }); }
+rows.addEventListener("click", function(e){
+  var d = e.target.closest(".del"); if (!d) return;
+  var r = d.closest(".row"), next = r.nextElementSibling || r.previousElementSibling;
+  var kill = function(){ r.remove(); updateDel(); updatePreview(); if (next) $("input", next).focus(); };
+  if (RM) kill(); else { r.classList.add("leave"); setTimeout(kill, 200); }
+});
+$("#add-row").addEventListener("click", function(){ addRow(true); });
+rows.addEventListener("keydown", function(e){
+  if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); var r = e.target.closest(".row"); if (!r.nextElementSibling) addRow(true); else $("input", r.nextElementSibling).focus(); }
+});
+rows.addEventListener("input", function(){ $("#q-items-err").textContent = ""; });
+addRow(false); addRow(false);
+
+/* ---------- messages ---------- */
+function val(id){ return ($(id).value || "").trim(); }
+function items(){
+  return $$(".row", rows).map(function(r){
+    return { name: $('[data-k="name"]', r).value.trim(), qty: $('[data-k="qty"]', r).value.trim(), unit: $('[data-k="unit"]', r).value };
+  }).filter(function(x){ return x.name; });
+}
+function quoteMsg(){
+  var L = ["Hola, quiero solicitar una cotización.", ""];
+  var ct = $('input[name="ctype"]:checked'); L.push("Tipo de cliente: " + (ct ? ct.value : ""));
+  if (picked.length) L.push("Categorías: " + picked.map(nameOf).join(", "));
+  var it = items();
+  if (it.length) { L.push("", "Productos:"); it.forEach(function(x){ L.push("• " + (x.qty ? x.qty + " × " + x.unit.toLowerCase() + " — " : "") + x.name); }); }
+  if (val("#q-notes")) L.push("", "Comentarios: " + val("#q-notes"));
+  var d = [];
+  if (val("#q-name")) d.push("Nombre: " + val("#q-name"));
+  if (val("#q-co")) d.push("Empresa: " + val("#q-co"));
+  if (val("#q-tel")) d.push("Teléfono: " + val("#q-tel"));
+  if (val("#q-mail")) d.push("Correo: " + val("#q-mail"));
+  if (d.length) L.push("") , L.push.apply(L, d);
+  return L.join("\n");
+}
+function provMsg(){
+  var cats = $$('#p-cats input:checked').map(function(i){ return nameOf(i.value); });
+  var L = ["Hola, me interesa ser proveedor de Ferretería Herramientas y Más.", ""];
+  if (val("#p-co")) L.push("Empresa: " + val("#p-co"));
+  L.push("Tipo: " + $("#p-kind").value);
+  if (cats.length) L.push("Categorías que surtimos: " + cats.join(", "));
+  if (val("#p-brands")) L.push("Marcas: " + val("#p-brands"));
+  if (val("#p-msg")) L.push("", val("#p-msg"));
+  var d = [];
+  if (val("#p-name")) d.push("Contacto: " + val("#p-name"));
+  if (val("#p-tel")) d.push("Teléfono: " + val("#p-tel"));
+  if (val("#p-mail")) d.push("Correo: " + val("#p-mail"));
+  if (d.length) L.push("") , L.push.apply(L, d);
+  return L.join("\n");
+}
+var pv = 0;
+function updatePreview(){
+  if (pv) return;
+  pv = requestAnimationFrame(function(){ pv = 0; $("#q-prev").textContent = quoteMsg(); $("#p-prev").textContent = provMsg(); });
+}
+[fQuote, fProv].forEach(function(f){ f.addEventListener("input", updatePreview); f.addEventListener("change", updatePreview); });
+
+/* ---------- validation + send ---------- */
+function setErr(input, msg){
+  var f = input.closest(".fld"), e = $(".err", f);
+  f.classList.toggle("bad", !!msg); if (e) e.textContent = msg || "";
+  input.setAttribute("aria-invalid", msg ? "true" : "false");
+  if (e) { if (msg) input.setAttribute("aria-describedby", e.id); else input.removeAttribute("aria-describedby"); }
+  return !msg;
+}
+var reMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function checkTel(i){ return setErr(i, i.value.replace(/\D/g, "").length >= 10 ? "" : "Escribe un teléfono de 10 dígitos."); }
+function checkReq(i, m){ return setErr(i, i.value.trim() ? "" : m); }
+function checkMail(i, req){ var v = i.value.trim(); return setErr(i, !v ? (req ? "Escribe tu correo." : "") : (reMail.test(v) ? "" : "Revisa el correo; parece incompleto.")); }
+$$(".fld .in").forEach(function(i){ i.addEventListener("input", function(){ var f = i.closest(".fld"); if (f.classList.contains("bad")) setErr(i, ""); }); });
+
+function openOut(via, text, subject){
+  if (via === "wa") {
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+    var w = window.open(url, "_blank");
+    if (w) { try { w.opener = null; } catch (err) {} } else location.href = url;
+  } else {
+    location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+  }
+}
+function showDone(title, body){
+  fQuote.hidden = true; fProv.hidden = true; done.hidden = false;
+  $("#done-t").textContent = title; $("#done-p").textContent = body;
+  done.classList.remove("play"); reflow(done); done.classList.add("play");
+  done.focus({ preventScroll:true });
+  var c = $(".card"), top = c.getBoundingClientRect().top;
+  if (top < 0) c.scrollIntoView({ behavior: RM ? "auto" : "smooth", block:"start" });
+}
+function firstBad(list){ var first = null; list.forEach(function(p){ if (!p[1] && !first) first = p[0]; }); return first; }
+fQuote.addEventListener("submit", function(e){
+  e.preventDefault();
+  var via = (e.submitter && e.submitter.dataset.via) || "wa";
+  var ie = $("#q-items-err"), emptyList = !items().length && !picked.length && !val("#q-notes");
+  ie.textContent = emptyList ? "Agrega al menos un producto, una categoría o un comentario." : "";
+  var first = firstBad([[$("#q-name"), checkReq($("#q-name"), "Escribe tu nombre.")], [$("#q-tel"), checkTel($("#q-tel"))], [$("#q-mail"), checkMail($("#q-mail"), false)]]);
+  if (emptyList) first = $('#rows input');
+  if (first) { first.focus(); return; }
+  openOut(via, quoteMsg(), "Solicitud de cotización" + (val("#q-co") ? " · " + val("#q-co") : ""));
+  showDone("¡Tu lista está lista!", via === "wa" ? "Abrimos WhatsApp con tu solicitud. Envía el mensaje y nuestro equipo te responderá con tu cotización." : "Abrimos tu correo con la solicitud redactada. Envíala y nuestro equipo te responderá con tu cotización.");
+});
+fProv.addEventListener("submit", function(e){
+  e.preventDefault();
+  var via = (e.submitter && e.submitter.dataset.via) || "mail";
+  var first = firstBad([[$("#p-co"), checkReq($("#p-co"), "Escribe el nombre de tu empresa.")], [$("#p-name"), checkReq($("#p-name"), "Escribe el nombre de contacto.")], [$("#p-tel"), checkTel($("#p-tel"))], [$("#p-mail"), checkMail($("#p-mail"), true)]]);
+  var ce = $("#p-cats-err"), none = !$$('#p-cats input:checked').length;
+  ce.textContent = none ? "Elige al menos una categoría." : "";
+  if (!first && none) first = $('#p-cats input');
+  if (first) { first.focus(); return; }
+  openOut(via, provMsg(), "Propuesta de proveedor · " + val("#p-co"));
+  showDone("¡Gracias por tu propuesta!", via === "mail" ? "Abrimos tu correo con la propuesta redactada. Puedes adjuntar tu catálogo antes de enviarla." : "Abrimos WhatsApp con tu propuesta. Envía el mensaje y te contactaremos.");
+});
+$("#p-cats").addEventListener("change", function(){ if ($$('#p-cats input:checked').length) $("#p-cats-err").textContent = ""; });
+$("#again").addEventListener("click", function(){ setMode(mode, true); });
+
+/* ---------- reveal + scroll spy ---------- */
+var revealEls = $$("[data-rv],[data-step],#rail");
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("seen"); io.unobserve(en.target); } });
+  }, { rootMargin:"0px 0px -8% 0px", threshold:.1 });
+  revealEls.forEach(function(el){ io.observe(el); });
+  var navA = $$(".nav a");
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (en.isIntersecting) navA.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id && !a.dataset.mode); }); });
+  }, { rootMargin:"-45% 0px -50% 0px" });
+  ["inicio","productos","como","clientes","cotizar"].forEach(function(id){ spy.observe(document.getElementById(id)); });
+} else revealEls.forEach(function(el){ el.classList.add("seen"); });
+
+/* ---------- scroll: header state, dock, CTA image drift ---------- */
+var dock = $("#dock"), fab = $("#fab"), ctaImg = $("#cta-img"), cta = $(".cta"), hero = $(".hero"), qSec = $("#cotizar"), ticking = false;
+function onScroll(){
+  ticking = false;
+  var vh = innerHeight, y = scrollY;
+  var hb = hero.getBoundingClientRect().bottom, qr = qSec.getBoundingClientRect(), cr = cta.getBoundingClientRect();
+  var inQuote = qr.top < vh * .6 && qr.bottom > vh * .4;
+  hd.classList.toggle("scrolled", y > 8);
+  dock.classList.toggle("on", hb < 0 && !inQuote);
+  fab.classList.toggle("away", inQuote);
+  if (!RM && cr.top < vh && cr.bottom > 0) { var p = (vh - cr.top) / (vh + cr.height); ctaImg.style.setProperty("--s", (1.12 - p * .1).toFixed(4)); }
+}
+addEventListener("scroll", function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
+addEventListener("resize", onScroll);
+onScroll();
+
+/* ---------- hero entrance + diamond parallax ---------- */
+requestAnimationFrame(function(){ requestAnimationFrame(function(){
+  document.body.classList.add("ready");
+  setTimeout(function(){ document.body.classList.add("settled"); }, RM ? 0 : 1400);
+}); });
+if (!RM && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  var tiles = $$(".tile"), tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  var tick = function(){
+    cx += (tx - cx) * .1; cy += (ty - cy) * .1;
+    tiles.forEach(function(el, i){
+      var sx = (i === 1 || i === 3) ? 1 : -1, sy = i > 1 ? 1 : -1;
+      // offset in screen space, then rotate into the 45° frame of the cluster
+      var ox = cx * 14 + sx * Math.abs(cx) * 6, oy = cy * 14 + sy * Math.abs(cy) * 6;
+      el.style.setProperty("--px", ((ox + oy) * .7071).toFixed(2) + "px");
+      el.style.setProperty("--py", ((oy - ox) * .7071).toFixed(2) + "px");
+    });
+    raf = (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) ? requestAnimationFrame(tick) : 0;
+  };
+  hero.addEventListener("pointermove", function(e){
+    if (!document.body.classList.contains("settled")) return;
+    var r = hero.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5;
+    if (!raf) raf = requestAnimationFrame(tick);
+  });
+  hero.addEventListener("pointerleave", function(){ tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
+}
+
+$("#yr").textContent = new Date().getFullYear();
+updatePreview();
+})();
+</script>
+</body>
+</html>

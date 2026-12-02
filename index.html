@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferretería · Propuestas de sitio web</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(assets/fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(assets/fonts/barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(assets/fonts/barlowc-800.woff2) format("woff2")}
+:root{--marino:#0f2557;--azul:#1d48a6;--amarillo:#f6b800;--naranja:#e8551d;--fondo:#f4f5f7;--suave:#5a6375}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Barlow,system-ui,sans-serif;background:var(--fondo);color:#151b2b;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--marino);color:#fff;padding:48px 6% 90px;text-align:center}
+header img{height:110px;margin:0 auto 1rem;background:#fff;border-radius:18px;padding:.6rem 1rem}
+h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2rem,5vw,3.2rem);line-height:1}
+h1 span{color:var(--amarillo)}
+header p{color:#c8d3ee;margin-top:.6rem}
+.cinta{height:12px;background:repeating-linear-gradient(-45deg,var(--amarillo) 0 16px,var(--marino) 16px 32px)}
+main{width:min(1100px,92%);margin:-60px auto 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;flex:1}
+a.card{background:#fff;border-radius:18px;padding:1.6rem;text-decoration:none;color:inherit;box-shadow:0 18px 40px -22px rgba(15,37,87,.45);display:flex;flex-direction:column;gap:.6rem;border-top:6px solid var(--c);transition:transform .25s,box-shadow .25s}
+a.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -22px rgba(15,37,87,.55)}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--fondo);color:var(--suave);border-radius:999px;padding:.2rem .7rem}
+.tag.nueva{background:var(--amarillo);color:var(--marino)}
+a.card h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:1.8rem;line-height:1;color:var(--marino)}
+a.card p{color:var(--suave);flex:1}
+.ir{font-weight:700;color:var(--c)}
+footer{text-align:center;color:var(--suave);font-size:.85rem;padding:1.5rem}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo.png" alt="Ferretería San Luis">
+  <h1>Propuestas de <span>sitio web</span></h1>
+  <p>Elige una versión para verla.</p>
+</header>
+<div class="cinta"></div>
+<main>
+  <a class="card" href="index_san_luis_v2.html" style="--c:var(--naranja)">
+    <span class="tag nueva">Versión 2 · San Luis</span>
+    <h2>Industrial</h2>
+    <p>Buscador con sugerencias, calculadora de pintura, vista rápida de productos y registro de proveedores en 3 pasos.</p>
+    <span class="ir">Ver versión →</span>
+  </a>
+  <a class="card" href="index_respaldo_san_luis.html" style="--c:var(--azul)">
+    <span class="tag">Versión 1 · San Luis</span>
+    <h2>Clásica</h2>
+    <p>Catálogo con cotización por WhatsApp, selector cliente / empresa / proveedor y formulario de proveedores.</p>
+    <span class="ir">Ver versión →</span>
+  </a>
+  <a class="card" href="index_herramientas_y_mas.html" style="--c:var(--marino)">
+    <span class="tag">Herramientas y Más</span>
+    <h2>Empresarial</h2>
+    <p>Versión con la marca Herramientas y Más, enfocada en suministro ferretero para empresas.</p>
+    <span class="ir">Ver versión →</span>
+  </a>
+</main>
+<footer>Sitio en revisión · Precios y existencias sujetos a confirmación.</footer>
+</body>
+</html>
