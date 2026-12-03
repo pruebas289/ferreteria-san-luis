@@ -1,3 +1,13 @@
 _originales/
 Thumbs.db
 desktop.ini
+
+# Versiones que no se publican (se quedan solo en tu computadora)
+index_respaldo_san_luis.html
+index_san_luis_v2.html
+index_herramientas_y_mas.html
+
+# Recursos que esta versión no usa
+assets/fonts/
+assets/img/*
+!assets/img/web/
